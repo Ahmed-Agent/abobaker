@@ -1,647 +1,93 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="اكتشف فوائد السفر النفسية والعقلية والصحية والثقافية، وتعرف على العالم من منظور جديد.">
-<title>رحلة | اكتشف العالم واكتشف نفسك</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<!-- زر MBC3 -->
 <style>
-:root {
-  --primary: #087e83;
-  --secondary: #13b8a6;
-  --dark: #102d3a;
-  --light: #f2f8f8;
-  --text: #334b57;
-  --white: #fff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Cairo', sans-serif;
-  color: var(--text);
-  background: #fff;
-  line-height: 1.8;
-}
-
-a { text-decoration: none; color: inherit; }
-
-.container {
-  width: min(1150px, 92%);
-  margin: auto;
-}
-
-/* Navigation */
-header {
-  background: rgba(255,255,255,.96);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 18px #0000000b;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 76px;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: var(--primary);
-}
-
-.logo span { color: var(--secondary); }
-
-.nav-links {
-  display: flex;
-  gap: 27px;
-  list-style: none;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.nav-links a:hover { color: var(--secondary); }
-
-.nav-button {
-  background: var(--primary);
-  color: white;
-  padding: 10px 22px;
-  border-radius: 30px;
-  font-weight: 700;
-}
-
-/* Hero */
-.hero {
-  min-height: 590px;
-  display: flex;
-  align-items: center;
-  color: white;
-  background:
-  linear-gradient(90deg,rgba(5,30,43,.2),rgba(5,30,43,.83)),
-  url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=85')
-  center/cover;
-}
-
-.hero-content { max-width: 690px; }
-
-.hero-label {
-  color: #6ff0d5;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 65px);
-  line-height: 1.35;
-  margin: 18px 0;
-  font-weight: 900;
-}
-
-.hero p {
-  font-size: 18px;
-  color: #e2eeee;
-  max-width: 600px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 14px;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 27px;
-  border-radius: 35px;
-  font-weight: 800;
-}
-
-.btn-primary {
-  background: var(--secondary);
-  color: white;
-}
-
-.btn-outline {
-  border: 1px solid white;
-  color: white;
-}
-
-/* General sections */
-section { padding: 85px 0; }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title span {
-  color: var(--primary);
-  font-weight: 800;
-}
-
-.section-title h2 {
-  color: var(--dark);
-  font-size: 32px;
-  margin: 8px 0;
-}
-
-.section-title p {
-  color: #80929a;
-}
-
-/* Introduction */
-.intro {
-  background: var(--light);
-  text-align: center;
-}
-
-.intro p {
-  max-width: 850px;
-  margin: auto;
-  font-size: 17px;
-}
-
-/* Categories */
-.categories-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 20px;
-}
-
-.category {
-  background: var(--light);
-  padding: 30px 20px;
-  border-radius: 17px;
-  text-align: center;
-  transition: .3s;
-}
-
-.category:hover {
-  transform: translateY(-7px);
-  background: #e2f6f2;
-}
-
-.category .icon {
-  font-size: 37px;
-  margin-bottom: 10px;
-}
-
-.category h3 {
-  color: var(--dark);
-  font-size: 17px;
-}
-
-/* Articles */
-.articles { background: #f7fafa; }
-
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 25px;
-}
-
-.article {
-  background: white;
-  border-radius: 17px;
-  overflow: hidden;
-  box-shadow: 0 8px 30px #173f4a0c;
-  transition: .3s;
-}
-
-.article:hover { transform: translateY(-6px); }
-
-.article img {
-  width: 100%;
-  height: 215px;
-  object-fit: cover;
-}
-
-.article-content { padding: 22px; }
-
-.article-tag {
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.article h3 {
-  color: var(--dark);
-  font-size: 19px;
-  margin: 8px 0;
-}
-
-.article p {
-  font-size: 14px;
-  color: #71848c;
-}
-
-.read-more {
-  display: inline-block;
-  margin-top: 15px;
-  color: var(--primary);
-  font-weight: 800;
-}
-
-/* Quote */
-.quote {
-  background: linear-gradient(120deg,#087e83,#102d3a);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
-}
-
-.quote h2 {
-  font-size: 29px;
-  margin-bottom: 15px;
-}
-
-.quote p { color: #c5efea; }
-
-/* Discover */
-.discover-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
-
-.destination {
-  height: 280px;
-  border-radius: 17px;
-  overflow: hidden;
-  position: relative;
-}
-
-.destination img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: .5s;
-}
-
-.destination:hover img { transform: scale(1.1); }
-
-.destination h3 {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  padding: 40px 20px 18px;
-  color: white;
-  background: linear-gradient(transparent,#000b);
-  font-size: 23px;
-}
-
-/* Newsletter */
-.newsletter {
-  background: var(--light);
-  text-align: center;
-}
-
-.newsletter p { margin-bottom: 20px; }
-
-.newsletter a {
-  background: var(--primary);
-  color: white;
-  padding: 12px 27px;
-  border-radius: 30px;
-  display: inline-block;
-  font-weight: 800;
-}
-
-/* Footer */
-footer {
-  background: #102d3a;
-  color: white;
-  padding: 55px 0 20px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 40px;
-}
-
-footer h3 {
-  color: #56ddc5;
-  margin-bottom: 15px;
-}
-
-footer p, footer li {
-  color: #c1d1d6;
-  font-size: 14px;
-}
-
-footer ul { list-style: none; }
-footer li { margin-bottom: 8px; }
-footer a:hover { color: #56ddc5; }
-
-.copyright {
-  border-top: 1px solid #ffffff20;
-  padding-top: 18px;
-  text-align: center;
-  color: #a8bdc5;
-  font-size: 13px;
-}
-
-/* WhatsApp */
-.whatsapp {
+#mbc-button {
   position: fixed;
+  right: 25px;
   bottom: 25px;
-  left: 25px;
-  background: #25d366;
+  z-index: 9998;
+  background: #00c853;
   color: white;
-  width: 60px;
-  height: 60px;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 50px;
+  font-family: Cairo, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #00c85366;
+}
+
+#green-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #00c853;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+#green-screen.active {
+  opacity: 1;
+}
+
+#touch-circle {
+  position: fixed;
+  width: 90px;
+  height: 90px;
+  border: 4px solid white;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 29px;
-  box-shadow: 0 5px 20px #0003;
-  z-index: 200;
+  background: #ffffff35;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10000;
+  display: none;
+  box-shadow: 0 0 30px #ffffff90;
 }
 
-/* Responsive */
-@media(max-width:850px) {
-  .categories-grid { grid-template-columns: repeat(2,1fr); }
-  .articles-grid { grid-template-columns: repeat(2,1fr); }
-  .nav-links { display: none; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media(max-width:550px) {
-  .articles-grid, .discover-grid { grid-template-columns: 1fr; }
-  .hero { min-height: 530px; }
-  .hero p { font-size: 15px; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .section-title h2 { font-size: 25px; }
-}
 </style>
-</head>
 
-<body>
+<button id="mbc-button">افتح MBC3 🌟</button>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">رِحلة<span>.</span></a>
+<div id="green-screen"></div>
+<div id="touch-circle"></div>
 
-      <ul class="nav-links">
-        <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#about">عن السفر</a></li>
-        <li><a href="#categories">المواضيع</a></li>
-        <li><a href="#articles">المقالات</a></li>
-        <li><a href="#discover">اكتشف العالم</a></li>
-      </ul>
+<script>
+const button = document.getElementById('mbc-button');
+const screen = document.getElementById('green-screen');
+const circle = document.getElementById('touch-circle');
 
-      <a class="nav-button" href="#articles">ابدأ القراءة</a>
-    </nav>
-  </div>
-</header>
+let timer;
 
-<main>
+document.addEventListener('pointerdown', (e) => {
+  circle.style.display = 'block';
+  circle.style.left = e.clientX + 'px';
+  circle.style.top = e.clientY + 'px';
 
-<div class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <span class="hero-label">العالم أوسع مما تتخيل</span>
-      <h1>السفر ليس مجرد انتقال... إنه اكتشاف لحياة جديدة.</h1>
-      <p>
-        تعرّف على كيف يغير السفر طريقة تفكيرك،
-        ويمنح عقلك تجارب جديدة، ويوسع آفاقك،
-        ويجعلك ترى العالم بعين مختلفة.
-      </p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="#articles">اكتشف فوائد السفر</a>
-        <a class="btn btn-outline" href="#about">اعرف المزيد</a>
-      </div>
-    </div>
-  </div>
-</div>
+  screen.classList.add('active');
 
-<section class="intro" id="about">
-  <div class="container">
-    <div class="section-title">
-      <span>أكثر من مجرد رحلة</span>
-      <h2>لماذا نسافر؟</h2>
-    </div>
-    <p>
-      السفر تجربة إنسانية غنية تتجاوز مشاهدة الأماكن الجميلة.
-      إنه فرصة للتعرف على ثقافات جديدة، واكتساب المعرفة،
-      وتطوير الشخصية، وبناء الذكريات، وفهم العالم من زوايا
-      لم نكن نعرف بوجودها. كل رحلة تحمل تجربة مختلفة
-      وكل مكان جديد يمنحنا فرصة للتعلم والاكتشاف.
-    </p>
-  </div>
-</section>
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    screen.classList.remove('active');
+  }, 700);
+});
 
-<section id="categories">
-  <div class="container">
-    <div class="section-title">
-      <span>اكتشف جوانب السفر</span>
-      <h2>فوائد السفر متعددة الأبعاد</h2>
-      <p>مجموعة متنوعة من الموضوعات التي تستحق الاستكشاف</p>
-    </div>
+document.addEventListener('pointermove', (e) => {
+  circle.style.left = e.clientX + 'px';
+  circle.style.top = e.clientY + 'px';
+});
 
-    <div class="categories-grid">
-      <div class="category"><div class="icon">🧠</div><h3>الفوائد العقلية</h3></div>
-      <div class="category"><div class="icon">❤️</div><h3>الفوائد النفسية</h3></div>
-      <div class="category"><div class="icon">🌿</div><h3>الفوائد الصحية</h3></div>
-      <div class="category"><div class="icon">🌍</div><h3>اكتشاف الثقافات</h3></div>
-      <div class="category"><div class="icon">🤝</div><h3>العلاقات الاجتماعية</h3></div>
-      <div class="category"><div class="icon">💡</div><h3>الإبداع والتفكير</h3></div>
-      <div class="category"><div class="icon">📚</div><h3>التعلم والمعرفة</h3></div>
-      <div class="category"><div class="icon">🚀</div><h3>تطوير الشخصية</h3></div>
-      <div class="category"><div class="icon">💼</div><h3>الفرص الاقتصادية</h3></div>
-      <div class="category"><div class="icon">🗣️</div><h3>تعلم اللغات</h3></div>
-      <div class="category"><div class="icon">🏛️</div><h3>التاريخ والحضارات</h3></div>
-      <div class="category"><div class="icon">🔬</div><h3>السفر والعلوم</h3></div>
-    </div>
-  </div>
-</section>
+document.addEventListener('pointerup', () => {
+  circle.style.display = 'none';
+  screen.classList.remove('active');
+});
 
-<section class="articles" id="articles">
-  <div class="container">
-    <div class="section-title">
-      <span>معرفة تلهمك</span>
-      <h2>اكتشف عالم المقالات</h2>
-      <p>موضوعات متنوعة حول تأثير السفر في حياتنا</p>
-    </div>
+document.addEventListener('pointercancel', () => {
+  circle.style.display = 'none';
+  screen.classList.remove('active');
+});
 
-    <div class="articles-grid">
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="السفر والطبيعة">
-        <div class="article-content">
-          <span class="article-tag">الصحة النفسية</span>
-          <h3>كيف يساعد السفر على تجديد الطاقة النفسية؟</h3>
-          <p>التغيير والابتعاد عن الروتين قد يمنحان الإنسان فرصة للراحة واستعادة النشاط النفسي.</p>
-          <a class="read-more" href="https://www.apa.org/" target="_blank">اقرأ واستكشف ←</a>
-        </div>
-      </article>
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="التعلم">
-        <div class="article-content">
-          <span class="article-tag">تطوير العقل</span>
-          <h3>هل يجعلنا السفر أكثر إبداعاً؟</h3>
-          <p>التعرض لبيئات وثقافات مختلفة قد يفتح أمام العقل طرقاً جديدة للتفكير.</p>
-          <a class="read-more" href="https://www.nature.com/" target="_blank">اقرأ واستكشف ←</a>
-        </div>
-      </article>
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="الأصدقاء">
-        <div class="article-content">
-          <span class="article-tag">العلاقات الاجتماعية</span>
-          <h3>كيف يساعد السفر على بناء علاقات جديدة؟</h3>
-          <p>التفاعل مع أشخاص من خلفيات مختلفة يوسع فهمنا للآخرين ويزيد خبراتنا الاجتماعية.</p>
-          <a class="read-more" href="#categories">اكتشف المزيد ←</a>
-        </div>
-      </article>
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="الطبيعة">
-        <div class="article-content">
-          <span class="article-tag">الطبيعة والصحة</span>
-          <h3>العلاقة بين الطبيعة والسفر والصحة</h3>
-          <p>اكتشف كيف يمكن للأنشطة الخارجية والمشي في الطبيعة أن يدعما نمط حياة نشطاً.</p>
-          <a class="read-more" href="#categories">اكتشف المزيد ←</a>
-        </div>
-      </article>
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80" alt="الثقافات">
-        <div class="article-content">
-          <span class="article-tag">الثقافة والحضارة</span>
-          <h3>لماذا يساعد السفر على فهم الثقافات؟</h3>
-          <p>زيارة الأماكن والتعرف على عادات الشعوب تمنحنا فهماً أعمق للتنوع الإنساني.</p>
-          <a class="read-more" href="#discover">اكتشف المزيد ←</a>
-        </div>
-      </article>
-
-      <article class="article">
-        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="المغامرات">
-        <div class="article-content">
-          <span class="article-tag">تطوير الذات</span>
-          <h3>كيف يعلمنا السفر الاستقلالية والثقة؟</h3>
-          <p>التخطيط للرحلات والتعامل مع المواقف الجديدة يساعدان على تطوير مهارات الحياة.</p>
-          <a class="read-more" href="#categories">اكتشف المزيد ←</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<div class="quote">
-  <div class="container">
-    <h2>«السفر يتركك بلا كلمات، ثم يحولك إلى راوٍ للقصص»</h2>
-    <p>كل رحلة هي فصل جديد في قصة حياتك.</p>
-  </div>
-</div>
-
-<section id="discover">
-  <div class="container">
-    <div class="section-title">
-      <span>العالم ينتظرك</span>
-      <h2>أماكن تستحق الاكتشاف</h2>
-      <p>مناظر وتجارب تجعل العالم أكثر اتساعاً في أعيننا</p>
-    </div>
-
-    <div class="discover-grid">
-      <div class="destination">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="باريس">
-        <h3>باريس 🇫🇷</h3>
-      </div>
-      <div class="destination">
-        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="اليابان">
-        <h3>اليابان 🇯🇵</h3>
-      </div>
-      <div class="destination">
-        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="إيطاليا">
-        <h3>إيطاليا 🇮🇹</h3>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="newsletter">
-  <div class="container">
-    <div class="section-title">
-      <span>لنتواصل</span>
-      <h2>هل لديك استفسار أو اقتراح؟</h2>
-      <p>يسعدنا التواصل معك والاستماع إلى أفكارك.</p>
-    </div>
-    <a href="https://wa.me/20115849828?text=مرحباً،%20لدي%20استفسار%20حول%20موقع%20رحلة" target="_blank">
-      تواصل معنا عبر واتساب
-    </a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-
-      <div>
-        <h3>رِحلة.</h3>
-        <p>
-          مساحة معرفية تهتم بالسفر وفوائده،
-          وتستكشف تأثيره في العقل والنفس والصحة
-          والثقافة والعلاقات الإنسانية.
-          لأن العالم أكبر من حدود الأماكن التي نعرفها.
-        </p>
-      </div>
-
-      <div>
-        <h3>روابط الموقع</h3>
-        <ul>
-          <li><a href="#home">الرئيسية</a></li>
-          <li><a href="#about">عن السفر</a></li>
-          <li><a href="#categories">الموضوعات</a></li>
-          <li><a href="#articles">المقالات</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3>تواصل معنا</h3>
-        <ul>
-          <li><a href="https://wa.me/20115849828" target="_blank">واتساب</a></li>
-          <li><a href="#discover">اكتشف العالم</a></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      © 2026 رحلة. جميع الحقوق محفوظة.
-    </div>
-  </div>
-</footer>
-
-<a class="whatsapp"
-   href="https://wa.me/20115849828?text=مرحباً"
-   target="_blank"
-   aria-label="تواصل معنا عبر واتساب">
-   ☎
-</a>
-
-</body>
-</html>
+button.addEventListener('click', () => {
+  window.location.href = 'https://mbc3.com';
+});
+</script>
